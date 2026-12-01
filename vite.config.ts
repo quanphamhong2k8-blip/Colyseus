@@ -13,7 +13,11 @@ export default defineConfig(({ mode }) => ({
   build: { outDir: "dist/client" },
   environments: {
     client: {
-      build: { rollupOptions: { input: ["index.html", "solo.html", "prediction.html"] } },
+      build: {
+        rollupOptions: {
+          input: ["index.html", "My Game.html", "cs2.html", "solo.html", "prediction.html"],
+        },
+      },
     },
   },
   plugins: [

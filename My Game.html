@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Game</title>
+<style>
+:root{--bg1:#0b1226;--bg2:#17233f;--card1:#26385c;--card2:#142039;--line:#55698f;--ink:#f3f6ff;--mute:#aeb9d4;--gold:#ffc857;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#e9edf7;--bg2:#d7def0;--card1:#ffffff;--card2:#e7ecf8;--line:#aab6d3;--ink:#16213a;--mute:#56648a;--gold:#d9901a}}
+:root[data-theme="light"]{--bg1:#e9edf7;--bg2:#d7def0;--card1:#ffffff;--card2:#e7ecf8;--line:#aab6d3;--ink:#16213a;--mute:#56648a;--gold:#d9901a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg2),var(--bg1));color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 56px}
+h1{font-size:clamp(24px,3.5vw,36px);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{appearance:none;font:inherit;color:inherit;cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:12px;padding:18px 10px 16px;background:linear-gradient(180deg,var(--card1),var(--card2));display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,var(--card1),var(--card2))}
+.name{font-weight:800;font-size:16px;margin-top:4px}
+.sub{font-size:12px;color:var(--mute)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>My Game</h1>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+// Thêm game mới: thêm 1 mục vào mảng GAMES (icon, name, sub, href = link file game). Mỗi mục = đúng 1 ô mới, 5 ô/hàng tự xuống hàng.
+var GAMES=[
+ {icon:"⚔️",name:"Liên Quân Mobile",sub:"MOBA 5v5",href:"/solo.html"},
+ {icon:"🔫",name:"CS2",sub:"FPS chiến thuật",href:"/cs2.html"}
+];
+var grid=document.getElementById("grid");
+function addGame(x){
+  var b=document.createElement("button");b.type="button";b.className="card";
+  var ic=document.createElement("div");ic.className="ic";ic.textContent=x.icon;
+  var n=document.createElement("div");n.className="name";n.textContent=x.name;
+  var s=document.createElement("div");s.className="sub";s.textContent=x.sub||"Nhấn để chơi";
+  b.append(ic,n,s);
+  b.addEventListener("click",function(){if(x.href)location.href=x.href;else alert("Chưa gắn link cho “"+x.name+"”.");});
+  grid.appendChild(b);
+}
+GAMES.forEach(addGame);
+</script>
+</body>
+</html>
