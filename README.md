@@ -10,14 +10,17 @@ This project was created with [⚔️ `create-colyseus-app`](https://github.com/
 npm start
 ```
 
-Then open http://localhost:2567 for the game, /solo.html to open it directly,
-or /playground for the Colyseus playground.
+Then open http://localhost:2567 for Dust Strike FPS, /solo.html for the existing
+legacy game, /prediction.html for the prediction demo, or /playground for the
+Colyseus playground.
 
 ## Structure
 
 - `src/app.config.ts`: server configuration — rooms, HTTP routes, express middleware
 - `src/rooms/MyRoom.ts`: your room handler
 - `src/rooms/Solo.ts`: relay room for the Lua/game client
+- `src/rooms/DustStrike.ts`: authoritative multiplayer room for Dust Strike
+- `src/rooms/schema/DustStrikeState.ts`: synchronized player state for Dust Strike
 - `src/rooms/schema/MyRoomState.ts`: the state synchronized to every client in the room
 - `test/MyRoom.test.ts`: boots the real server and connects a real client
 - `loadtest/example.ts`: scriptable client for `npm run loadtest`
@@ -30,17 +33,18 @@ or /playground for the Colyseus playground.
 - `npm run build`: build client (`dist/client/`) and server (`dist/server/`)
 - `npm run loadtest`: connect N simulated clients with [`@colyseus/loadtest`](https://github.com/colyseus/colyseus-loadtest/)
 
-The 3D game and `src/client/client.lua` use the `Solo` relay room. Player
-positions use the `p` message; `e` and `m` carry game events and mob state.
-The 3D client predicts its own movement locally, then reconciles sequenced
-position snapshots acknowledged by the room; the room clamps these snapshots
-to the arena bounds, and the client blends corrections over about 85 ms. Other
-players are interpolated from their snapshots. The Lua example sends a starting position;
-connect its `p` updates to the game's actual player coordinates for live
-movement. The separate `my_room` browser client demonstrates schema-based
-server prediction and is used by the automated movement tests.
-Open `/prediction.html` to try the predicted `my_room` browser client; the
-root page continues to launch the 3D game.
+The root page runs Dust Strike FPS, imported from `webstrike-3d`. Its bots mode
+remains offline; online mode supports room codes and quick matchmaking for up to
+10 players. Code rooms use `DustStrike`, and quick-match rooms use
+`DustStrikeQuick`. Player poses are bounded and speed-limited by the room;
+clients send shot directions, while the server applies fire-rate checks, arena
+line-of-sight, weapon damage, health, deaths, scores, and respawns. Remote
+players are interpolated from server snapshots.
+
+The existing `Solo` relay remains available to `src/client/client.lua` and the
+legacy `/solo.html` page; `p`, `e`, and `m` retain their existing behavior. The
+separate `my_room` browser client demonstrates schema-based server prediction
+and is used by the automated movement tests. Open `/prediction.html` to try it.
 For local development, the server binds to `0.0.0.0:2567`, allowing connections
 from other devices on the network. Open the game using this computer's LAN IP
 address (for example, `http://192.168.1.20:2567`); `0.0.0.0` is the bind

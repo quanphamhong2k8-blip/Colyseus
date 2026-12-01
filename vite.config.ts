@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 import { colyseus } from "colyseus/vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({ mode }) => ({
   server: {
@@ -15,6 +17,8 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    react(),
+    tailwindcss(),
     // The plugin declares a second build environment (dist/server), so every
     // `vite build` builds both halves. `--mode client` drops it when you only
     // want the static client — e.g. deploying it separately from the server.
